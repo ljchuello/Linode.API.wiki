@@ -56,6 +56,25 @@ sshKey.Label = "new-name";
 sshKey = await linodeClient.SshKey.Update(sshKey);
 ```
 
+## Delete
+
+Deletes an SSH Key you have access to.
+
+**Note:** deleting an SSH Key will not remove it from any Linode or Disk that was deployed with authorized_keys. In those cases, the keys must be manually deleted on the Linode or Disk. This endpoint will only delete the key’s association from your Profile.
+
+```csharp
+LinodeClient linodeClient = new LinodeClient("apikey");
+
+// Get one
+SshKey sshKey = await linodeClient.SshKey.Get(314986);
+
+// You can delete it by passing the object as a parameter
+await linodeClient.SshKey.Delete(sshKey);
+
+// You can also delete it by passing the ID as a parameter.
+await linodeClient.SshKey.Delete(314986);
+```
+
 ## JSON
 
 ```json
