@@ -156,3 +156,48 @@ await linodeClient.Firewall.Delete(firewall);
 // You can also delete it by passing the ID as a parameter.
 await linodeClient.Firewall.Delete(280384);
 ```
+
+## Rules List
+
+```csharp
+LinodeClient linodeClient = new LinodeClient("apikey");
+
+long firewallId = 280563;
+
+// Get
+FirewallRules firewallRules = await linodeClient.Firewall.GetRules(firewallId);
+```
+
+## Rules Update
+
+Updates the inbound and outbound Rules for a Firewall.
+
+* Assigned Linodes must not have any ongoing live migrations.
+
+* **Note**: This command replaces all of a Firewall’s `inbound` and `outbound` rulesets with the values specified in your request.
+
+```csharp
+LinodeClient linodeClient = new LinodeClient("apikey");
+
+long firewallId = 280563;
+
+// Get
+FirewallRules firewallRules = await linodeClient.Firewall.GetRules(firewallId);
+
+// Allow port 80 tcp IN
+FirewallRule firewallRuleIn80Tcp = new FirewallRule();
+firewallRuleIn80Tcp.Label = "tcp-80-in-allow";
+firewallRuleIn80Tcp.Description = "Allow al traffic int 80 tcp";
+firewallRuleIn80Tcp.Action = eFirewallRulAction.ACCEPT;
+firewallRuleIn80Tcp.Protocol = eFirewallProtocol.TCP;
+firewallRuleIn80Tcp.Ports = "80";
+firewallRuleIn80Tcp.Addresses = new FirewallRuleAddresses();
+firewallRuleIn80Tcp.Addresses.IPv4.Add("8.8.8.8/32");
+firewallRuleIn80Tcp.Addresses.IPv6.Add("2606:4700::6810:84e5/128");
+
+// Add rule to Firewall
+firewallRules.Inbound.Add(firewallRuleIn80Tcp);
+
+// Update Rule
+firewallRules = await linodeClient.Firewall.UpdateRule(firewallId, firewallRules);
+```
