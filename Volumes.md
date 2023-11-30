@@ -76,3 +76,48 @@ await linodeClient.Volume.Delete(volume);
 // You can also delete it by passing the ID as a parameter.
 await linodeClient.Volume.Delete(2035297);
 ```
+
+## Attach
+
+Attaches a Volume on your Account to an existing Linode on your Account. In order for this request to complete successfully, your User must have `read_write` permission to the Volume and `read_write` permission to the Linode. Additionally, the Volume and Linode must be located in the same Region.
+
+```csharp
+LinodeClient linodeClient = new LinodeClient("apikey");
+
+long volumeId = 2036242;
+long linodeId = 52485587;
+
+// Attach
+Volume volume = await linodeClient.Volume.Attach(volumeId, linodeId);
+```
+
+## Detach
+
+Detaches a Volume on your Account from a Linode on your Account. In order for this request to complete successfully, your User must have `read_write` access to the Volume and `read_write` access to the Linode.
+
+```csharp
+LinodeClient linodeClient = new LinodeClient("apikey");
+
+long volumeId = 2036242;
+
+// Detach
+Volume volume = await linodeClient.Volume.Detach(volumeId);
+```
+
+## Resize
+
+Resize an existing Volume on your Account. In order for this request to complete successfully, your User must have the `read_write` permissions to the Volume.
+
+* Volumes can only be resized up.
+
+* Only Volumes with a status of “active” can be resized.
+
+```csharp
+LinodeClient linodeClient = new LinodeClient("apikey");
+
+long volumeId = 2036242;
+long newSize = 25;
+
+// Resize
+Volume volume = await linodeClient.Volume.Resize(volumeId, newSize);
+```
