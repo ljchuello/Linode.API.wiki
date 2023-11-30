@@ -105,3 +105,32 @@ firewall.Tags = new List<string> { "22 in allow", "80 in allow", "27017 out deny
 // Create
 firewall = await linodeClient.Firewall.Create(firewall);
 ```
+
+## Update
+
+Updates information for a Firewall.
+
+* Assigned Linodes must not have any ongoing live migrations.
+
+* If a Firewall’s status is changed with this endpoint, a corresponding `firewall_enable` or `firewall_disable` Event will be generated.
+
+Some parts of a Firewall’s configuration cannot be manipulated by this endpoint:
+
+* A Firewall’s Devices cannot be set with this endpoint. Instead, use the Create Firewall Device and Delete Firewall Device endpoints to assign and remove this Firewall from Linode services.
+
+* A Firewall’s Rules cannot be changed with this endpoint. Instead, use the Update Firewall Rules endpoint to update your Rules.
+
+* A Firewall’s status can be set to `enabled` or `disabled` by this endpoint, but it cannot be set to `deleted`. Instead, use the Delete Firewall endpoint to delete a Firewall.
+
+```csharp
+LinodeClient linodeClient = new LinodeClient("apikey");
+
+// Get one
+Firewall firewall = await linodeClient.Firewall.Get(280384);
+
+// Change status to disabled
+firewall = await linodeClient.Firewall.Update(firewall, eFirewallStatus.disabled);
+
+// We can also do it by passing the firewall ID as a parameter.
+Firewall firewall = await linodeClient.Firewall.Update(280384, eFirewallStatus.disabled);
+```
