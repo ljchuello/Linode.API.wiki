@@ -128,9 +128,30 @@ LinodeClient linodeClient = new LinodeClient("apikey");
 // Get one
 Firewall firewall = await linodeClient.Firewall.Get(280384);
 
-// Change status to disabled
+// You can change the status by passing the object as a parameter
 firewall = await linodeClient.Firewall.Update(firewall, eFirewallStatus.disabled);
 
-// We can also do it by passing the firewall ID as a parameter.
+// You can also change status by passing the ID as a parameter
 Firewall firewall = await linodeClient.Firewall.Update(280384, eFirewallStatus.disabled);
+```
+
+## Delete
+
+Delete a Firewall resource by its ID. This will remove all of the Firewall’s Rules from any Linode services that the Firewall was assigned to.
+
+* Assigned Linodes must not have any ongoing live migrations.
+
+* A `firewall_delete` Event is generated when this endpoint returns successfully.
+
+```csharp
+LinodeClient linodeClient = new LinodeClient("apikey");
+
+// Get one
+Firewall firewall = await linodeClient.Firewall.Get(280384);
+
+// You can delete it by passing the object as a parameter
+await linodeClient.Firewall.Delete(firewall);
+
+// You can also delete it by passing the ID as a parameter.
+await linodeClient.Firewall.Delete(280384);
 ```
