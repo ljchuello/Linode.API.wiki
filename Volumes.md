@@ -121,3 +121,19 @@ long newSize = 25;
 // Resize
 Volume volume = await linodeClient.Volume.Resize(volumeId, newSize);
 ```
+
+## Clone
+
+Creates a Volume on your Account. In order for this request to complete successfully, your User must have the `add_volumes` grant. The new Volume will have the same size and data as the source Volume. Creating a new Volume will incur a charge on your Account.
+
+* Only Volumes with a `status` of “active” can be cloned.
+
+```csharp
+LinodeClient linodeClient = new LinodeClient("apikey");
+
+long volumeId = 2036242;
+string label = "i-am-a-clone";
+
+// Clone
+Volume volume = await linodeClient.Volume.Clone(volumeId, label);
+```
