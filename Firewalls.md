@@ -126,13 +126,14 @@ Some parts of a Firewall’s configuration cannot be manipulated by this endpoin
 LinodeClient linodeClient = new LinodeClient("apikey");
 
 // Get one
-Firewall firewall = await linodeClient.Firewall.Get(280384);
+Firewall firewall = await linodeClient.Firewall.Get(280563);
 
-// You can change the status by passing the object as a parameter
-firewall = await linodeClient.Firewall.Update(firewall, eFirewallStatus.disabled);
+// Change
+firewall.Label = "newName";
+firewall.Status = eFirewallStatus.disabled;
 
-// You can also change status by passing the ID as a parameter
-Firewall firewall = await linodeClient.Firewall.Update(280384, eFirewallStatus.disabled);
+// Update
+firewall = await linodeClient.Firewall.Update(firewall);
 ```
 
 ## Delete
