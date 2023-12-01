@@ -270,3 +270,84 @@ long deviceId = 605801;
 // Delete device
 await linodeClient.Firewall.DeviceDelete(firewallId, deviceId);
 ```
+
+## JSON
+
+```json
+{
+    "id": 280903,
+    "label": "superFirewall",
+    "created": "2023-12-01T02:23:42",
+    "updated": "2023-12-01T02:26:19",
+    "status": "enabled",
+    "rules": {
+        "inbound": [
+            {
+                "action": "ACCEPT",
+                "addresses": {
+                    "ipv4": [
+                        "0.0.0.0/0"
+                    ],
+                    "ipv6": [
+                        "::/0"
+                    ]
+                },
+                "ports": "22",
+                "protocol": "TCP",
+                "label": "accept-inbound-SSH",
+                "description": "ssh"
+            },
+            {
+                "action": "ACCEPT",
+                "addresses": {
+                    "ipv4": [
+                        "0.0.0.0/0"
+                    ],
+                    "ipv6": [
+                        "::/0"
+                    ]
+                },
+                "ports": "80",
+                "protocol": "TCP",
+                "label": "accept-inbound-HTTP",
+                "description": "http"
+            },
+            {
+                "action": "ACCEPT",
+                "addresses": {
+                    "ipv4": [
+                        "0.0.0.0/0"
+                    ],
+                    "ipv6": [
+                        "::/0"
+                    ]
+                },
+                "ports": "443",
+                "protocol": "TCP",
+                "label": "accept-inbound-HTTPS",
+                "description": "https"
+            }
+        ],
+        "inbound_policy": "DROP",
+        "outbound": [
+            {
+                "action": "DROP",
+                "addresses": {
+                    "ipv4": [
+                        "0.0.0.0/0"
+                    ],
+                    "ipv6": [
+                        "::/0"
+                    ]
+                },
+                "ports": "3306",
+                "protocol": "TCP",
+                "label": "accept-outbound-MySQL",
+                "description": "Deny MongoDB"
+            }
+        ],
+        "outbound_policy": "ACCEPT"
+    },
+    "tags": []
+}
+```
