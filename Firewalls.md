@@ -247,8 +247,8 @@ Creates a Firewall Device, which assigns a Firewall to a service (referred to as
 LinodeClient linodeClient = new LinodeClient("apikey");
 
 long firewallId = 280563;
-long deviceId = 52525566;
+long linodeId = 52525566;
 
 // Create device
-FirewallDevice firewallDevice = await linodeClient.Firewall.DeviceCreate(firewallId, deviceId);
+FirewallDevice firewallDevice = await linodeClient.Firewall.DeviceCreate(firewallId, linodeId);
 ```
