@@ -201,3 +201,30 @@ firewallRules.Inbound.Add(firewallRuleIn80Tcp);
 // Update Rule
 firewallRules = await linodeClient.Firewall.UpdateRule(firewallId, firewallRules);
 ```
+
+## Devices List
+
+Returns a paginated list of a Firewall’s Devices. A Firewall Device assigns a Firewall to a Linode service (referred to as the Device’s `entity`). Currently, only Devices with an entity of type `linode` are accepted.
+
+```csharp
+LinodeClient linodeClient = new LinodeClient("apikey");
+
+long firewallId = 280563;
+
+// Get
+List<FirewallDevice> list = await linodeClient.Firewall.GetDevice(firewallId);
+```
+
+## Device View
+
+Returns information for a Firewall Device, which assigns a Firewall to a Linode service (referred to as the Device’s `entity`). Currently, only Devices with an entity of type `linode` are accepted.
+
+```csharp
+LinodeClient linodeClient = new LinodeClient("apikey");
+
+long firewallId = 280563;
+long deviceId = 605747;
+
+// Get
+FirewallDevice firewallDevice = await linodeClient.Firewall.GetDevice(firewallId, deviceId);
+```
