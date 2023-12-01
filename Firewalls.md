@@ -252,3 +252,21 @@ long linodeId = 52525566;
 // Create device
 FirewallDevice firewallDevice = await linodeClient.Firewall.DeviceCreate(firewallId, linodeId);
 ```
+
+## Device Delete
+
+Removes a Firewall Device, which removes a Firewall from the Linode service it was assigned to by the Device. This will remove all of the Firewall’s Rules from the Linode service. If any other Firewalls have been assigned to the Linode service, then those Rules will remain in effect.
+
+* Assigned Linodes must not have any ongoing live migrations.
+
+* A `firewall_device_remove` Event is generated when the Firewall Device is removed successfully.
+
+```csharp
+LinodeClient linodeClient = new LinodeClient("apikey");
+
+long firewallId = 280563;
+long deviceId = 605801;
+
+// Delete device
+await linodeClient.Firewall.DeviceDelete(firewallId, deviceId);
+```
