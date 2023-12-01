@@ -137,3 +137,22 @@ string label = "i-am-a-clone";
 // Clone
 Volume volume = await linodeClient.Volume.Clone(volumeId, label);
 ```
+
+## JSON
+
+```json
+{
+    "id": 2041327,
+    "status": "active",
+    "label": "superNvme",
+    "created": "2023-12-01T02:27:36",
+    "updated": "2023-12-01T02:27:48",
+    "filesystem_path": "/dev/disk/by-id/scsi-0Linode_Volume_superNvme",
+    "size": 25,
+    "linode_id": 52525566,
+    "linode_label": "debian-se-sto",
+    "region": "se-sto",
+    "tags": [],
+    "hardware_type": "nvme"
+}
+```
