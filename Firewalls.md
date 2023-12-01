@@ -228,3 +228,27 @@ long deviceId = 605747;
 // Get
 FirewallDevice firewallDevice = await linodeClient.Firewall.GetDevice(firewallId, deviceId);
 ```
+
+## Device Create
+
+Creates a Firewall Device, which assigns a Firewall to a service (referred to as the Device’s `entity`) and applies the Firewall’s Rules to the device.
+
+* Currently, only Devices with an entity of type `linode` are accepted.
+
+* A Firewall can be assigned to multiple Linode instances at a time.
+
+* A Linode instance can have one active, assigned Firewall at a time. Additional disabled Firewalls can be assigned to a service, but they cannot be enabled if another active Firewall is already assigned to the same service.
+
+* Assigned Linodes must not have any ongoing live migrations.
+
+* A `firewall_device_add` Event is generated when the Firewall Device is added successfully.
+
+```csharp
+LinodeClient linodeClient = new LinodeClient("apikey");
+
+long firewallId = 280563;
+long deviceId = 52525566;
+
+// Create device
+FirewallDevice firewallDevice = await linodeClient.Firewall.DeviceCreate(firewallId, deviceId);
+```
