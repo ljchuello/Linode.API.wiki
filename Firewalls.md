@@ -212,7 +212,7 @@ LinodeClient linodeClient = new LinodeClient("apikey");
 long firewallId = 280563;
 
 // Get
-List<FirewallDevice> list = await linodeClient.Firewall.GetDevice(firewallId);
+List<FirewallDevice> list = await linodeClient.Firewall.DeviceGet(firewallId);
 ```
 
 ## Device View
@@ -226,7 +226,7 @@ long firewallId = 280563;
 long deviceId = 605747;
 
 // Get
-FirewallDevice firewallDevice = await linodeClient.Firewall.GetDevice(firewallId, deviceId);
+FirewallDevice firewallDevice = await linodeClient.Firewall.DeviceGet(firewallId, deviceId);
 ```
 
 ## Device Create
