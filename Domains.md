@@ -68,3 +68,22 @@ domain.ExpireSec = 300;
 // Update
 domain = await linodeClient.Domain.Update(domain);
 ```
+
+## Delete Domain
+
+Deletes a Domain from Linode’s DNS Manager. The Domain will be removed from Linode’s nameservers shortly after this operation completes. This also deletes all associated Domain Records.
+
+```csharp
+LinodeClient linodeClient = new LinodeClient("apikey");
+
+long domainId = 2872671;
+
+// Get
+Domain domain = await linodeClient.Domain.Get(domainId);
+
+// You can delete it by passing the object as a parameter
+await linodeClient.Domain.Delete(domain);
+
+// You can also delete it by passing the ID as a parameter.
+await linodeClient.Domain.Delete(2872671);
+```
