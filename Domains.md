@@ -21,3 +21,29 @@ long domainId = 2872605;
 // Get
 Domain domain = await linodeClient.Domain.Get(domainId);
 ```
+
+## Create Domain
+
+Adds a new Domain to Linode’s DNS Manager. Linode is not a registrar, and you must own the domain before adding it here. Be sure to point your registrar to Linode’s nameservers so that the records hosted here are used.
+
+```csharp
+LinodeClient linodeClient = new LinodeClient("apikey");
+
+// Set domain properties
+Domain domain = new Domain
+{
+    Domains = "anydomain.com",
+    Type = DomainType.master,
+    SoaEmail = "ljchuello@gmail.com",
+    Description = "Example domain add",
+    RefreshSec = 60,
+    RetrySec = 60,
+    ExpireSec = 60,
+    TtlSec = 30,
+    Status = DomainStatus.active,
+    Group = "Group Example"
+};
+
+// Create
+domain = await linodeClient.Domain.Create(domain);
+```
