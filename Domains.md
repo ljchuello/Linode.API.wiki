@@ -47,3 +47,24 @@ Domain domain = new Domain
 // Create
 domain = await linodeClient.Domain.Create(domain);
 ```
+
+## Update Domain
+
+Update information about a Domain in Linode’s DNS Manager.
+
+```csharp
+LinodeClient linodeClient = new LinodeClient("apikey");
+
+// Get
+Domain domain = await linodeClient.Domain.Get(2872671);
+
+// Change domain properties
+domain.Description = "new descrption";
+domain.TtlSec = 200;
+domain.RetrySec = 120;
+domain.ExpireSec = 300;
+// Any other property can be changed
+
+// Update
+domain = await linodeClient.Domain.Update(domain);
+```
