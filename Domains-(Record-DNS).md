@@ -70,3 +70,50 @@ long ttl = 30;
 // Create
 RecordDns recordDns = await linodeClient.RecordDns.CreateCNAME(domainId, name, target, ttl);
 ```
+
+## Create TXT DNS Record
+
+```csharp
+LinodeClient linodeClient = new LinodeClient("apikey");
+
+long domainId = 2873263;
+
+string name = "mysubdomaintxt";
+string target = "my value in txt record";
+long ttl = 30;
+
+// Create
+RecordDns recordDns = await linodeClient.RecordDns.CreateTXT(domainId, name, target, ttl);
+```
+
+## Create MX DNS Record
+
+```csharp
+LinodeClient linodeClient = new LinodeClient("apikey");
+
+long domainId = 2873263;
+
+string name = "";
+string target = "mxa.mailgun.org";
+long priority = 10;
+long ttl = 30;
+
+// Create
+RecordDns recordDns = await linodeClient.RecordDns.CreateMX(domainId, name, target, priority, ttl);
+```
+
+## Create CAA DNS Record
+
+```csharp
+LinodeClient linodeClient = new LinodeClient("apikey");
+
+long domainId = 2873263;
+
+string name = "subdomain";
+string tag = "issue";
+string content = "letsencrypt.or";
+long ttl = 30;
+
+// Create
+RecordDns recordDns = await linodeClient.RecordDns.CreateCAA(domainId, name, tag, content, ttl);
+```
