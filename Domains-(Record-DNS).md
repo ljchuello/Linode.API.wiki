@@ -25,3 +25,33 @@ long recordDnsId = 32484370;
 // Get one
 RecordDns recordDns = await linodeClient.RecordDns.Get(domainId, recordDnsId);
 ```
+
+## Create IPv4 DNS Record
+
+```csharp
+LinodeClient linodeClient = new LinodeClient("apikey");
+
+long domainId = 2873263;
+
+string name = "mysubdomainipv4";
+string target = "200.44.32.12";
+long ttl = 30;
+
+// Create
+RecordDns recordDns = await linodeClient.RecordDns.CreateIPv4(domainId, name, target, ttl);
+```
+
+## Create IPv6 DNS Record
+
+```csharp
+LinodeClient linodeClient = new LinodeClient("apikey");
+
+long domainId = 2873263;
+
+string name = "mysubdomainipv6";
+string target = "2a06:98c1:50::ac40:2062";
+long ttl = 30;
+
+// Create
+RecordDns recordDns = await linodeClient.RecordDns.CreateAAAA(domainId, name, target, ttl);
+```
