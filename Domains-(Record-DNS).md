@@ -55,3 +55,18 @@ long ttl = 30;
 // Create
 RecordDns recordDns = await linodeClient.RecordDns.CreateAAAA(domainId, name, target, ttl);
 ```
+
+## Create CNAME DNS Record
+
+```csharp
+LinodeClient linodeClient = new LinodeClient("apikey");
+
+long domainId = 2873263;
+
+string name = "mysubdomaincname";
+string target = "a1859.w27.akamai.net";
+long ttl = 30;
+
+// Create
+RecordDns recordDns = await linodeClient.RecordDns.CreateCNAME(domainId, name, target, ttl);
+```
