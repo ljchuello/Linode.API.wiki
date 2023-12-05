@@ -117,3 +117,23 @@ long ttl = 30;
 // Create
 RecordDns recordDns = await linodeClient.RecordDns.CreateCAA(domainId, name, tag, content, ttl);
 ```
+
+## Delete DNS Record
+
+Deletes a Record on this Domain.
+
+```csharp
+LinodeClient linodeClient = new LinodeClient("apikey");
+
+long domainId = 2873263;
+long recordDnsId = 32497006;
+
+// Get
+RecordDns recordDns = await linodeClient.RecordDns.Get(domainId, recordDnsId);
+
+// You can delete it by passing the object as a parameter.
+await linodeClient.RecordDns.Delete(domainId, recordDns);
+
+// You can also delete it by passing the ID as a parameter.
+await linodeClient.RecordDns.Delete(domainId, recordDnsId);
+```
