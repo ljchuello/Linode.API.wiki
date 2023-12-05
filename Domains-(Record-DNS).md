@@ -8,7 +8,7 @@ LinodeClient linodeClient = new LinodeClient("apikey");
 long domainId = 2872928;
 
 // Get all
-List<RecordDns> list = await linodeClient.Domain.GetRecordDns(domainId);
+List<RecordDns> list = await linodeClient.RecordDns.Get(domainId);
 ```
 
 ## Get One Record DNS
@@ -23,5 +23,5 @@ long domainId = 2872928;
 long recordDnsId = 32484370;
 
 // Get one
-RecordDns recordDns = await linodeClient.Domain.GetRecordDns(domainId, recordDnsId);
+RecordDns recordDns = await linodeClient.RecordDns.Get(domainId, recordDnsId);
 ```
